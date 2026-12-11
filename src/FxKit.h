@@ -345,10 +345,10 @@ struct PitchShifter
 // ---- shapers ----------------------------------------------------------------------------------
 inline float satTanh(float x) { return fastTanh(x); }
 inline float satAsym(float x) { return x >= 0.0f ? fastTanh(x) : fastTanh(0.6f * x) * 1.25f; }
-inline float fold(float x)   // triangle wavefolder, any input
-{
+inline float fold(float x)   // triangle wavefolder, any input; fold(x) == x for |x| <= 1 (it keeps polarity, so a
+{                            // dry/wet blend never cancels)
     x = 0.25f * x + 0.25f; x -= std::floor(x);
-    return 4.0f * std::fabs(x - 0.5f) - 1.0f;
+    return 1.0f - 4.0f * std::fabs(x - 0.5f);
 }
 inline float hardClip(float x, float c = 1.0f) { return clampf(x, -c, c); }
 inline float quantize(float x, float levels) { return std::floor(x * levels + 0.5f) / levels; }
