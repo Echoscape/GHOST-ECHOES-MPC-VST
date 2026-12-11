@@ -4,7 +4,7 @@
 //
 // The plugin's own code is unchanged: this file plays the part of the VST2 host that the SDK framework talks to.
 //  * Parameters: one CLAP param per SDK param (id = index, plain values), plus a "Preset" selector (id kPresetParamId)
-//    that loads the plugin's built-in programs.
+//    that loads the plugin's built-in programs (only when it has some).
 //  * Presets: the built-in programs are also offered through CLAP preset discovery (location kind PLUGIN), so hosts
 //    with a preset browser (e.g. Bitwig) list them, and through clap.preset-load.
 //  * State: the SDK's own state chunk, prefixed with the selected preset.
@@ -39,13 +39,25 @@ static const clap_id kPresetParamId = 100000;
 
 struct Instance;
 
-static const char* const kEffectFeatures[] = { CLAP_PLUGIN_FEATURE_AUDIO_EFFECT, CLAP_PLUGIN_FEATURE_DELAY, CLAP_PLUGIN_FEATURE_STEREO, nullptr };
+// the effect's category for host browsers: define MPC_CLAP_EFFECT_FEATURE (e.g. CLAP_PLUGIN_FEATURE_DISTORTION) before including
+#ifndef MPC_CLAP_EFFECT_FEATURE
+#define MPC_CLAP_EFFECT_FEATURE CLAP_PLUGIN_FEATURE_DELAY
+#endif
+static const char* const kEffectFeatures[] = { CLAP_PLUGIN_FEATURE_AUDIO_EFFECT, MPC_CLAP_EFFECT_FEATURE, CLAP_PLUGIN_FEATURE_STEREO, nullptr };
 static const char* const kInstrumentFeatures[] = { CLAP_PLUGIN_FEATURE_INSTRUMENT, CLAP_PLUGIN_FEATURE_SYNTHESIZER, CLAP_PLUGIN_FEATURE_STEREO, nullptr };
 
 inline bool isInstrument()
 {
     static int v = -1;
     if (v < 0) { MpcClapPluginClass p; v = p.info().isInstrument ? 1 : 0; }
+    return v == 1;
+}
+
+// a plugin without addProgram() calls reports one program called "Default": then there is no Preset selector
+inline bool hasPresets()
+{
+    static int v = -1;
+    if (v < 0) { MpcClapPluginClass p; v = (p.numPrograms() > 1 || std::strcmp(p.programName(0), "Default") != 0) ? 1 : 0; }
     return v == 1;
 }
 
@@ -137,6 +149,7 @@ struct Instance
     {
         for (int i = 0; i <= nParams(); ++i)
         {
+            if (i == nParams() && !hasPresets()) break;
             clap_event_param_value_t ev {};
             ev.header.size = sizeof ev; ev.header.time = (uint32_t)offset; ev.header.space_id = CLAP_CORE_EVENT_SPACE_ID;
             ev.header.type = CLAP_EVENT_PARAM_VALUE; ev.header.flags = 0;
@@ -181,13 +194,13 @@ struct Instance
 inline Instance* self(const clap_plugin_t* pl) { return static_cast<Instance*>(pl->plugin_data); }
 
 // ---------------------------------------------------------------- params
-static uint32_t params_count(const clap_plugin_t* pl) { return (uint32_t)self(pl)->nParams() + 1; }
+static uint32_t params_count(const clap_plugin_t* pl) { return (uint32_t)self(pl)->nParams() + (hasPresets() ? 1 : 0); }
 
 static bool params_get_info(const clap_plugin_t* pl, uint32_t index, clap_param_info_t* info)
 {
     Instance* s = self(pl);
     std::memset(info, 0, sizeof *info);
-    if (index == (uint32_t)s->nParams())
+    if (index == (uint32_t)s->nParams() && hasPresets())
     {
         info->id = kPresetParamId;
         info->flags = CLAP_PARAM_IS_STEPPED | CLAP_PARAM_IS_ENUM;
@@ -466,7 +479,7 @@ static const void* plug_get_extension(const clap_plugin_t*, const char* id)
     if (!std::strcmp(id, CLAP_EXT_AUDIO_PORTS)) return &gPorts;
     if (!std::strcmp(id, CLAP_EXT_LATENCY)) return &gLatency;
     if (!std::strcmp(id, CLAP_EXT_TAIL)) return &gTail;
-    if (!std::strcmp(id, CLAP_EXT_PRESET_LOAD) || !std::strcmp(id, CLAP_EXT_PRESET_LOAD_COMPAT)) return &gPresetLoad;
+    if ((!std::strcmp(id, CLAP_EXT_PRESET_LOAD) || !std::strcmp(id, CLAP_EXT_PRESET_LOAD_COMPAT)) && hasPresets()) return &gPresetLoad;
     if (!std::strcmp(id, CLAP_EXT_NOTE_PORTS) && isInstrument()) return &gNotes;
     return nullptr;
 }
@@ -564,7 +577,7 @@ static void entry_deinit() {}
 static const void* entry_get_factory(const char* id)
 {
     if (!std::strcmp(id, CLAP_PLUGIN_FACTORY_ID)) return &gFactory;
-    if (!std::strcmp(id, CLAP_PRESET_DISCOVERY_FACTORY_ID) || !std::strcmp(id, CLAP_PRESET_DISCOVERY_FACTORY_ID_COMPAT))
+    if ((!std::strcmp(id, CLAP_PRESET_DISCOVERY_FACTORY_ID) || !std::strcmp(id, CLAP_PRESET_DISCOVERY_FACTORY_ID_COMPAT)) && hasPresets())
         return &gPresetFactory;
     return nullptr;
 }

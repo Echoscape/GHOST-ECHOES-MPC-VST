@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
-"""Ghost Echoes store art: the MPC browser tile (270x110), a GitHub social card (1280x640) and a README banner,
-drawn with the GUI's own skin helpers (vapor.py) so they match the plugin."""
+"""Store art for an ECHOSCAPE Vapor plugin: the MPC browser tile (270x110), a GitHub social card (1280x640) and a README
+banner, drawn with the GUI's own skin helpers (vapor.py) so they match the plugin.
+
+    python3 gen_art.py <out dir> <1280x628 GUI screenshot> ["Plugin Name"] ["TAGLINE"]   (default: Ghost Echoes)"""
 import os
 import random
 import sys
@@ -12,9 +14,11 @@ from PIL import Image, ImageDraw  # noqa: E402
 OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
 S = V.S
-PAL = V.PAL["Ghost Echoes"]
-NAME = "GHOST ECHOES"
-KANA = "ゴースト・エコー"
+PLUGIN = sys.argv[3] if len(sys.argv) > 3 else "Ghost Echoes"
+PAL = V.PAL[PLUGIN]
+NAME = PLUGIN.upper()
+KANA = V.KANA[PLUGIN]
+TAG = sys.argv[4] if len(sys.argv) > 4 else "16 TEMPO-SYNCED DELAYS"
 
 
 def backdrop(w, h, horizon, sun_c, sun_r, seed=7, bands=3, shift=8):
@@ -73,7 +77,7 @@ def social():
     w, h = 1280 * S, 640 * S
     img = backdrop(w, h, horizon=470 * S, sun_c=(w // 2, 470 * S), sun_r=230 * S)
     fitted_title(img, w // 2, 10 * S, 1100 * S, 120)
-    subline(img, 200 * S, 26, "16 TEMPO-SYNCED DELAYS", 3 * S, 30 * S)
+    subline(img, 200 * S, 26, TAG, 3 * S, 30 * S)
     gh = 330 * S
     gui = Image.open(GUI).convert("RGBA").resize((int(gh * 1280 / 628), gh), Image.LANCZOS)
     gx, gy = (w - gui.width) // 2, 240 * S
@@ -93,7 +97,7 @@ def banner():
     w, h = 1280 * S, 320 * S
     img = backdrop(w, h, horizon=262 * S, sun_c=(w // 2, 262 * S), sun_r=120 * S)
     fitted_title(img, w // 2, 16 * S, 1100 * S, 120)
-    subline(img, 232 * S, 26, "16 TEMPO-SYNCED DELAYS FOR MPC", 3 * S, 30 * S)
+    subline(img, 232 * S, 26, TAG + " FOR MPC", 3 * S, 30 * S)
     finish(img).convert("RGB").save(os.path.join(OUT, "banner.png"))
 
 
