@@ -6,6 +6,7 @@
 // Effects: Clean, Ping Pong, Tape, Lofi, Dark, Filter Sweep, Pitch Up, Pitch Down, Reverse,
 //          Distort, Rota, Vibrato, Split, Ducked, Glitch, Ghost.
 #include "FxGrid.h"
+#include "GhostEchoesPresets.h"
 
 using namespace fx;
 
@@ -35,7 +36,7 @@ public:
     static mpc::PluginInfo info()
     {
         mpc::PluginInfo i; i.name = "Ghost Echoes"; i.vendor = "ECHOSCAPE";
-        i.uniqueId = MPC_FOURCC('E', 'M', 'N', 'J'); i.version = 1000; i.isInstrument = false;
+        i.uniqueId = MPC_FOURCC('E', 'M', 'N', 'J'); i.version = 1100; i.isInstrument = false;
         i.numInputs = 2; i.numOutputs = 2; i.tailSamples = (int)(kSR * 12);
         return i;
     }
@@ -44,6 +45,7 @@ public:
         std::vector<std::string> sp; for (auto* s : kSpeedNames) sp.push_back(s);
         addParam(mpc::choiceParam("speed", "Speed", sp, 7));
         addParam(mpc::floatParam("feedback", "Feedback", 0.0f, 100.0f, 45.0f, "%", 0));
+        for (const auto& p : ge_presets::all()) addProgram(p.name, p.values);
     }
 
 protected:

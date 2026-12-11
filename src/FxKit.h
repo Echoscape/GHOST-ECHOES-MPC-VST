@@ -15,7 +15,7 @@ using mpc::dsp::kPi;
 using mpc::dsp::flushDenormal;
 using mpc::dsp::fastTanh;
 using mpc::dsp::fastSin01;
-constexpr float kSR = 44100.0f;
+inline float kSR = 44100.0f;   // the host's rate: set by FxGrid::prepare() (44100 on the MPC)
 constexpr float kTwoPi = 6.28318530718f;
 
 inline float clampf(float x, float lo, float hi) { return x < lo ? lo : (x > hi ? hi : x); }

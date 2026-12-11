@@ -2,10 +2,23 @@
 
 # Ghost Echoes — by ECHOSCAPE
 
-**16 tempo-synced delays, from clean to chaotic, for MPC standalone.** Tap an effect, turn up Mix, done. Or switch to
-**Link** and chain any of the 16 into your own delay chain.
+**16 tempo-synced delays, from clean to chaotic, for MPC standalone, Windows and Linux.** Tap an effect, turn up
+Mix, done. Or switch to **Link** and chain any of the 16 into your own delay chain. 33 factory presets.
 
 Built with the Akai MPC Plugin SDK: original DSP and an original glitchy, vaporwave-style touchscreen.
+
+## Download
+
+**[Ghost Echoes 1.1.0 (zip)](releases/Ghost_Echoes_1.1.0.zip)**: all three formats, the artwork and the preset list.
+
+| Format | File | For |
+|---|---|---|
+| MPC standalone | `MPC/ECHOSCAPE - VST - Ghost Echoes/` | MPC Live III, Live II, One, X, Key 37/61, Force… (arm32 + arm64) |
+| Windows VST2 | `Windows VST2/Ghost Echoes.dll` | 64-bit Windows 10/11 hosts (Ableton Live, FL Studio, Reaper, MPC software…) |
+| Linux CLAP | `Linux CLAP/Ghost Echoes.clap` | 64-bit Linux CLAP hosts (Bitwig, Reaper…) |
+
+The MPC version has the touchscreen shown below. The Windows and Linux versions run the same sound engine and presets,
+but have **no custom window**: your host shows its own controls for the parameters.
 
 ![The PICK page: 16 effect tiles and the Mix dial](docs/img/ghost-echoes.png)
 
@@ -47,13 +60,39 @@ Built with the Akai MPC Plugin SDK: original DSP and an original glitchy, vaporw
 | 15 | Glitch | repeats jump around the buffer every 16th |
 | 16 | Ghost | smeared, diffused, ghostly repeats |
 
-## Build and install
+## Presets
+
+33 built-in presets, the same in every format: 20 single-effect starting points and 13 Link chains (Hyperpop Vox
+Throw, Slushwave Haze, PlugnB Float, Future R&B Silk, K-pop Hook Echo, Mall Memories, Chiptune Arp Echo, 8-Bit Dungeon,
+Digicore Shatter, Dream Cascade…). Full list: [PRESETS.md](PRESETS.md).
+
+- **MPC:** the plugin's preset selector.
+- **Windows VST2:** the host's program / preset list.
+- **Linux CLAP:** the **Preset** parameter, and the host's preset browser where it supports CLAP preset discovery (e.g. Bitwig).
+
+## Install
+
+**MPC standalone**
+1. Copy the folder `ECHOSCAPE - VST - Ghost Echoes` into a folder called `VST2 Plugins` on your MPC's SD card or USB drive.
+2. Needs **MPC OS 3.10.1 or later** with external plugins on: Preferences → Enhancements (Beta) → Enable Enhancements
+   and External Plugin Support. Then restart the MPC.
+
+**Windows (VST2)**: copy `Ghost Echoes.dll` into your VST2 plugin folder (for example `C:\Program Files\VSTPlugins`,
+or whichever folder your host scans) and rescan plugins in your host. 64-bit hosts only.
+
+**Linux (CLAP)**: copy `Ghost Echoes.clap` into `~/.clap/` (or `/usr/lib/clap/` for all users) and rescan plugins.
+
+## Build
+
+**MPC**
 
 1. Copy this repo's folder into the SDK's `plugins/` as `plugins/Ghost Echoes`, then in the SDK folder run
    `python tools/build.py "plugins/Ghost Echoes"` (the default zig toolchain downloads itself; `--toolchain docker` also works).
-2. Copy the output folder `ECHOSCAPE - VST - Ghost Echoes` into a folder called `VST2 Plugins` on your MPC's SD card or USB drive.
-3. Needs **MPC OS 3.10.1 or later** with external plugins on: Preferences → Enhancements (Beta) → Enable Enhancements
-   and External Plugin Support. Then restart the MPC.
+2. The output folder `ECHOSCAPE - VST - Ghost Echoes` appears in `plugins/Ghost Echoes/build/`.
+
+**Windows VST2 and Linux CLAP**: `ports/build_ports.sh <SDK folder> <CLAP headers folder>` builds both with zig into
+`dist/` (CLAP headers: `git clone https://github.com/free-audio/clap`). The CLAP port is `ports/clap/mpc_clap.h`, a small
+MIT-licensed wrapper that runs any MPC SDK plugin as a CLAP; the VST2 build is the SDK's own code compiled for Windows.
 
 ### Browser tile
 
@@ -65,7 +104,10 @@ preset in `Presets/`.
 
 ## Files
 
-- `src/` – plugin code (`GhostEchoes.cpp`; `FxGrid.h` is the shared one-knob engine, `FxKit.h` the shared DSP blocks).
+- `src/` – plugin code (`GhostEchoes.cpp`; `GhostEchoesPresets.h` the factory presets; `FxGrid.h` the shared
+  one-knob engine, `FxKit.h` the shared DSP blocks).
+- `ports/` – the Windows / Linux build script and the CLAP wrapper.
+- `releases/` – the release zips.
 - `skins/` – the touchscreen (TUI.json, Q-Links.json, PNGs), copied as-is by build.py.
 - `docs/img/` – screenshots (`ghost-echoes.png` is the 1280 × 628 catalog screenshot), the banner and the GitHub
   social-preview card. `art/tile.png` is the browser tile.
@@ -73,6 +115,16 @@ preset in `Presets/`.
   `python3 tools/art/gen_art.py out docs/img/ghost-echoes.png` (needs Pillow and the Anton, Montserrat and Noto Sans
   CJK fonts).
 - `catalog/ghost-echoes.json` – a draft entry for the [Open MPC catalog](https://open-mpc.github.io).
+
+## Changes
+
+**1.1.0**
+- 33 factory presets.
+- Windows VST2 and Linux CLAP versions.
+- Follows the host's sample rate (48 / 96 kHz on desktop) instead of assuming the MPC's 44.1 kHz; on the MPC it sounds
+  exactly as before.
+
+**1.0.0** – first release.
 
 ## License
 

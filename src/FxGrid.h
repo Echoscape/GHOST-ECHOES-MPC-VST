@@ -39,8 +39,9 @@ public:
         }
     }
 
-    void prepare(double, int) override
+    void prepare(double sampleRate, int) override
     {
+        fx::kSR = (float)(sampleRate >= 8000.0 && sampleRate <= 384000.0 ? sampleRate : 44100.0);   // desktop hosts: 48 / 96 kHz
         rampStep_ = 1.0f / (0.025f * fx::kSR);
         outSmooth_ = 1.0f - std::exp(-1.0f / (0.02f * fx::kSR));
         fxPrepare();
