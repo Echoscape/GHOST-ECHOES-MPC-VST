@@ -1,0 +1,17 @@
+{
+  "name": "Ghost Echoes",
+  "manufacturer": "ECHOSCAPE",
+  "version": "1.0.0",
+  "format": "vst2",
+  "kind": "effect",
+  "uid": "EMNJ",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Effect",
+  "file32": "VST/ghost-echoes-arm32.so",
+  "file64": "VST/ghost-echoes-arm64.so",
+  "description": "16 tempo-synced delays from clean to chaotic, with Speed, Feedback and a Link mode to chain them.",
+  "author": "ECHOSCAPE",
+  "url": "https://github.com/Echoscape/GHOST-ECHOES-MPC-VST",
+  "license": "MIT"
+}

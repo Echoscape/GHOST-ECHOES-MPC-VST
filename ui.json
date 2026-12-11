@@ -1,0 +1,17 @@
+{
+  "kit": "violet",
+  "pages": [
+    {
+      "name": "MAIN",
+      "controls": [
+        {
+          "param": "Output",
+          "widget": "knob"
+        },
+        "empty",
+        "empty",
+        "empty"
+      ]
+    }
+  ]
+}

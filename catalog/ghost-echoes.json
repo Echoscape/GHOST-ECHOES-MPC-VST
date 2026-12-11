@@ -1,0 +1,13 @@
+{
+  "id": "ghost-echoes",
+  "name": "Ghost Echoes",
+  "author": "ECHOSCAPE",
+  "repo": "Echoscape/GHOST-ECHOES-MPC-VST",
+  "kind": "effect",
+  "license": "MIT",
+  "summary": "16 tempo-synced delays from clean to chaotic (tape, reverse, pitch, glitch, ghost), with Speed, Feedback and a Link mode to chain them.",
+  "screenshot": "https://raw.githubusercontent.com/Echoscape/GHOST-ECHOES-MPC-VST/main/docs/img/ghost-echoes.png",
+  "style": "delay",
+  "tags": ["ping-pong", "tape-echo", "reverse", "pitch-shifter", "glitch", "lo-fi", "tempo-sync"],
+  "homepage": "https://www.thumpermusic.us/"
+}
