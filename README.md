@@ -126,6 +126,13 @@ preset in `Presets/`.
 
 **1.0.0** – first release.
 
+## Support ECHOSCAPE
+
+If you enjoy this, you can support ECHOSCAPE and find more music and plugins here:
+
+- **Bandcamp:** [thumper1.bandcamp.com](https://thumper1.bandcamp.com/)
+- **Ko-fi:** [ko-fi.com/jamiestarrmusic](https://ko-fi.com/jamiestarrmusic)
+
 ## License
 
 MIT, see [LICENSE](LICENSE). © 2026 ECHOSCAPE.
