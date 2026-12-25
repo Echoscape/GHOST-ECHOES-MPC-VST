@@ -19,7 +19,7 @@ Built with the Akai MPC Plugin SDK: original DSP and an original glitchy, vaporw
 | [Ghost-Echoes-1.1.0-Windows-CLAP.zip](releases/Ghost-Echoes-1.1.0-Windows-CLAP.zip) | Windows 64-bit DAWs, CLAP |
 
 Each zip has an INSTALL.txt. Not sure which MPC zip you need? Install from the ECHOSCAPE Plugin Store, which works on every model.
-The Windows versions use your DAW's standard parameter controls (no custom screen).
+The Windows versions open the plugin's own MPC touch-screen skin in their window (75% to 200% size): drag knobs (Shift for fine moves), double-click to reset, right-click a stepped control for its list of values.
 
 ## How it works
 
